@@ -1,6 +1,0 @@
-content,channel,customer_label,sourceRef
-"Lost enterprise prospect because SAML SSO is not supported on Pro tier plans.","Sales call note","Sales Mgr: Enterprise Deals","SALES-501"
-"Updating billing email address throws server error 500 every time.","Support ticket","Mid-Market Account","SALES-502"
-"Requesting native Zendesk integration to sync tickets automatically without CSV upload.","Sales call note","Prospect: FinTech Global","SALES-503"
-"Invoice PDF generation fails for international VAT tax compliance.","Support ticket","Billing Manager","SALES-504"
-"Love the VoC Executive Report generator! Generated our monthly summary in 1-click.","Sales call note","Customer Success Lead","SALES-505"

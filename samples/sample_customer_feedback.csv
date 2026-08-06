@@ -1,0 +1,6 @@
+content,channel,customer_label,sourceRef
+"Checkout page fails with ERR_402 whenever applying a promo code. Please fix urgently!","Support ticket","Enterprise Client: TechCorp","REF-8001"
+"The new UI dashboard loads so much faster than before. Really loving the clean theme!","App store review","Verified Reviewer","REF-8002"
+"Mobile web view cuts off columns on smaller screens like iPhone 13. Hard to navigate.","App store review","Mobile Power User","REF-8003"
+"Need two-factor authentication (2FA) for team logins to meet our SOC2 compliance.","Support ticket","Security Lead: HealthPlus","REF-8004"
+"CSV bulk export takes over 30 seconds for 1000 records. Needs optimization.","Community post","Analytics Admin","REF-8005"

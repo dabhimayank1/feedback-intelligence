@@ -53,7 +53,10 @@ export default function Navbar() {
             </div>
 
             <button
-              onClick={() => signOut({ callbackUrl: '/login' })}
+              onClick={async () => {
+                await signOut({ redirect: false });
+                window.location.href = '/login';
+              }}
               className="p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
               title="Sign out"
             >

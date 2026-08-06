@@ -32,11 +32,26 @@ export async function POST(req: Request) {
 
     for (const raw of items) {
       try {
-        const content = raw.content || raw.feedback || raw.text;
-        const channel = raw.channel || (type === 'simulate' ? 'Zendesk Integration' : 'CSV Import');
-        const customerLabel = raw.customer_label || raw.customerLabel || raw.email || null;
+        // Flexible case-insensitive header matching
+        const findValue = (keys: string[]) => {
+          for (const k of Object.keys(raw)) {
+            const cleanKey = k.trim().toLowerCase().replace(/[^a-z0-9]/g, '');
+            if (keys.includes(cleanKey)) {
+              const val = raw[k];
+              if (val && typeof val === 'string' && val.trim().length > 0) {
+                return val.trim();
+              }
+            }
+          }
+          return null;
+        };
 
-        if (!content || typeof content !== 'string' || content.trim().length < 3) {
+        const content = findValue(['content', 'feedback', 'text', 'comment', 'description', 'body', 'message', 'review']);
+        const channel = findValue(['channel', 'source', 'platform', 'medium']) || (type === 'simulate' ? 'Zendesk Integration' : 'CSV Import');
+        const customerLabel = findValue(['customerlabel', 'customer', 'customerid', 'email', 'user', 'author', 'client']);
+        const sourceRef = findValue(['sourceref', 'ref', 'reference', 'id', 'ticketid']) || `BULK-${Math.floor(Math.random() * 10000)}`;
+
+        if (!content || content.length < 2) {
           failedCount++;
           continue;
         }
